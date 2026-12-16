@@ -322,6 +322,17 @@ figcaption{color:var(--muted)}
 .rs-copy{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px}
 /* 12-16 휴대폰: 좌우 여백 24px (홈과 같게) */
 @media (max-width:760px){.wrap,.rs-wrap{padding-left:24px;padding-right:24px}}
+/* 12-16 휴대폰 메뉴 탭 줄 */
+.mtabs{display:none}
+@media (max-width:620px){
+  .mtabs{display:flex;align-items:center;justify-content:space-between;gap:20px;height:44px;padding:0 24px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;font-size:14.5px;color:#a9a9b1;border-top:1px solid rgba(255,255,255,.07)}
+  .mtabs::-webkit-scrollbar{display:none}
+  .mtabs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+  .mtabs a{flex:none;position:relative;white-space:nowrap;line-height:44px;color:inherit;text-decoration:none}
+  .mtabs a[aria-current="page"],.mtabs a.on{color:#fff;font-weight:600}
+  .mtabs a[aria-current="page"]::after,.mtabs a.on::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;border-radius:2px;background:#fff}
+  .mt-guide{background:#000;border-top:0;border-bottom:1px solid rgba(255,255,255,.08)}
+}
 </style>
 </head>
 <body id="top">
@@ -336,6 +347,7 @@ figcaption{color:var(--muted)}
     </nav>
   </div>
 </header>
+<nav class="mtabs mt-guide" aria-label="메뉴"><a href="./">홈</a><a href="guide.html" aria-current="page">설명서</a><a href="release.html">릴리즈 노트</a><a href="./#faq">자주 묻는 질문</a></nav>
 <section class="g-hero">
   <div class="wrap">
     <nav class="g-os" aria-label="휴대폰 종류"><a href="guide.html" aria-current="page">iPhone</a><a href="android.html">Android</a></nav>
@@ -1432,6 +1444,16 @@ figcaption{color:var(--muted)}
 (function(){var a=document.getElementById('navDl');if(!a)return;var ua=navigator.userAgent||'';if(document.documentElement.classList.contains('pre-android'))ua=ua.replace(/android/ig,'');
 if(/android/i.test(ua)){a.href='https://play.google.com/store/apps/details?id=com.studioapro.roadsentry'}
 else if(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){a.href='https://apps.apple.com/kr/app/id6809515966'}})();
+</script>
+<script>
+(function(){
+  // 탭 줄이 넘치면 오른쪽 끝을 흐리게, 지금 페이지 탭은 보이게
+  document.querySelectorAll('.mtabs').forEach(function(t){
+    function u(){t.classList.toggle('more',t.scrollWidth>t.clientWidth+2&&t.scrollLeft+t.clientWidth<t.scrollWidth-4)}
+    var cur=t.querySelector('[aria-current="page"]');if(cur&&cur.offsetLeft+cur.offsetWidth>t.clientWidth)t.scrollLeft=cur.offsetLeft-24;
+    u();t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
+  });
+})();
 </script>
 </body>
 </html>

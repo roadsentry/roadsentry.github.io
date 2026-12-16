@@ -114,6 +114,16 @@ footer a:hover{color:#fff}
   .mtag{width:auto}
 }
 @media (max-width:760px){:root{--gut:24px}}
+.mtabs{display:none}
+@media (max-width:640px){
+  .nav nav a[aria-current]{display:none}
+  .mtabs{display:flex;align-items:center;justify-content:space-between;gap:20px;height:44px;padding:0 24px;overflow-x:auto;scrollbar-width:none;font-size:14.5px;color:#a9a9b1;border-top:1px solid rgba(255,255,255,.07)}
+  .mtabs::-webkit-scrollbar{display:none}
+  .mtabs a{flex:none;position:relative;white-space:nowrap;line-height:44px}
+  .mtabs a[aria-current="page"]{color:#fff;font-weight:600}
+  .mtabs a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;border-radius:2px;background:#fff}
+  html{scroll-padding-top:132px}
+}
 @media (max-width:380px){.nav nav a[aria-current]{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -129,6 +139,7 @@ footer a:hover{color:#fff}
       <a class="dl" href="./#download">앱 다운로드</a>
     </nav>
   </div>
+  <nav class="mtabs" aria-label="메뉴"><a href="./">홈</a><a href="guide.html">설명서</a><a href="release.html" aria-current="page">릴리즈 노트</a><a href="./#faq">자주 묻는 질문</a></nav>
 </header>
 
 <main>
