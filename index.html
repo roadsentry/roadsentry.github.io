@@ -461,19 +461,57 @@ main p,main small,main li{text-wrap:pretty}
   .split .store-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .split .store-row .btn{min-width:0;width:100%}
 }
-/* 12-16 휴대폰 메뉴 탭 줄 */
-.mtabs{display:none}
+/* 12-16 휴대폰 메뉴 탭: 유리 캡슐 + 미끄러지는 선택 표시 */
+.mtabs-wrap{display:none}
 @media (max-width:720px){
-  .mtabs{display:flex;align-items:center;justify-content:space-between;gap:20px;height:44px;padding:0 24px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;font-size:14.5px;color:#a9a9b1;border-top:1px solid rgba(255,255,255,.07)}
+  .mtabs-wrap{display:block;padding:0 24px 10px}
+  .mtabs{position:relative;display:flex;align-items:center;justify-content:space-between;gap:2px;height:40px;padding:3px;border-radius:999px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);overflow-x:auto;scrollbar-width:none}
   .mtabs::-webkit-scrollbar{display:none}
-  .mtabs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
-  .mtabs a{flex:none;position:relative;white-space:nowrap;line-height:44px;color:inherit;text-decoration:none}
-  .mtabs a[aria-current="page"],.mtabs a.on{color:#fff;font-weight:600}
-  .mtabs a[aria-current="page"]::after,.mtabs a.on::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;border-radius:2px;background:#fff}
-  .hero-copy{padding-top:150px}
-  html{scroll-padding-top:116px}
-  .nav:not(.solid) .mtabs{border-top-color:rgba(255,255,255,.1)}
+  .mtabs a{position:relative;z-index:1;flex:none;height:34px;line-height:34px;padding:0 13px;border-radius:999px;font-size:13.5px;font-weight:560;letter-spacing:-.01em;color:#9d9da5;text-decoration:none;white-space:nowrap;transition:color .3s;-webkit-tap-highlight-color:transparent}
+  .mtabs a.on,.mtabs a[aria-current="page"]{color:#fff}
+  .mtabs .ind{position:absolute;z-index:0;left:0;top:3px;height:34px;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.11));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 16px -6px rgba(0,0,0,.6);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .hero-copy{padding-top:158px}
+  html{scroll-padding-top:124px}
 }
+@media (prefers-reduced-motion:reduce){.mtabs .ind{transition:none}}
+/* 12-16 가독성: 글은 그대로, 한 줄 길이·크기·간격·명도 정리 */
+:root{--read:#c9c9d0;--read2:#a3a3ab}
+.sub{color:var(--read2);line-height:1.8}
+.row .txt p{font-size:17px;line-height:1.85;color:var(--read);max-width:27em}
+.row .txt p+p{margin-top:12px}
+.row .txt h3+p{margin-top:20px}
+.row .txt small,.mlist small{display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.7;color:var(--read2);max-width:30em}
+.row .txt small::before,.mlist small::before{content:"참고";flex:none;font-weight:650;color:var(--ink2)}
+.mlist small{margin-top:12px;padding-top:12px;font-size:13px}
+/* 작은 기능 4개: 좁은 4칸 → 넓은 2칸, 아이콘은 왼쪽 */
+.mlist{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:clamp(40px,6vw,88px);border-top:0!important}
+.mlist article,.mlist article+article{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;align-content:start;padding:30px 0!important;margin:0!important;border-left:0!important;border-top:1px solid var(--line)!important}
+.mlist svg{grid-row:span 3;width:24px;height:24px;margin-top:3px}
+.mlist h3{margin-top:0!important;font-size:18px}
+.mlist p{font-size:15.5px!important;line-height:1.8!important;color:var(--read2)!important;max-width:26em}
+.mlist article>*:not(svg){grid-column:2}
+/* 개인정보·사용법·설명서 배너·자주 묻는 질문 */
+.plist p:not(.lab){font-size:15.5px;line-height:1.8;color:var(--read2)}
+.plist h3{font-size:19px}
+.step p{font-size:15.5px;line-height:1.8;color:var(--read2)}
+.step h3{font-size:19px}
+.guide-banner .gb-txt p{line-height:1.8}
+.faq-box .ans p{font-size:15.5px;line-height:1.85;color:var(--read);max-width:44em}
+.faq-box .ans p+p{margin-top:10px}
+.specs dd{font-size:16.5px}
+.specs-note,.hero .cond{color:var(--read2)}
+@media (max-width:760px){
+  .row .txt p{font-size:16px;line-height:1.8}
+  .row h3{font-size:25px}
+  .mlist{grid-template-columns:1fr!important}
+  .mlist article,.mlist article+article{display:block;padding:24px 0!important}
+  .mlist svg{display:block;margin:0 0 12px}
+  .mlist article:first-child{border-top:1px solid var(--line)!important}
+  .mlist p{font-size:15px!important}
+  .faq-box .ans p{font-size:15px}
+  .step p,.plist p:not(.lab){font-size:15px}
+}
+.nw{white-space:nowrap}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -498,7 +536,7 @@ main p,main small,main li{text-wrap:pretty}
       <li><a class="btn btn-white btn-sm" id="navDl" href="#download">앱 다운로드</a></li>
     </ul>
   </div>
-  <nav class="mtabs" aria-label="메뉴"><a href="#intro">소개</a><a href="#how">사용법</a><a href="guide.html">설명서</a><a href="release.html">릴리즈 노트</a><a href="#faq">자주 묻는 질문</a></nav>
+  <div class="mtabs-wrap"><nav class="mtabs" aria-label="메뉴"><a href="#intro">소개</a><a href="#how">사용법</a><a href="guide.html">설명서</a><a href="release.html">릴리즈 노트</a><a href="#faq">FAQ</a></nav></div>
 </header>
 
 <main id="top">
@@ -550,7 +588,8 @@ main p,main small,main li{text-wrap:pretty}
         <div class="vis"><div class="prnd-box" aria-hidden="true"><div class="prnd"><span class="p">P</span><span>R</span><span>N</span><span class="d">D</span></div><div class="prnd-caps"><p class="prnd-cap cp"><i></i>“주행을 종료합니다”</p><p class="prnd-cap cd"><i></i>“주행을 시작합니다”</p></div></div></div>
         <div class="txt">
           <h3>기어 연동<br>자동 시작·종료</h3>
-          <p>테슬라를 등록하면 기어를 D로 넣는 순간 안내가 시작되고, P로 넣으면 종료됩니다. 지하 주차장에서도 같습니다. 처음 한 번만 ‘내 차 찾기’를 누르거나 앱을 연 채로 출발하면, 그다음부터는 차에 타기만 하면 됩니다.</p>
+          <p>테슬라를 등록하면 기어를 D로 넣는 순간 안내가 시작되고, P로 넣으면 종료됩니다. 지하 주차장에서도 같습니다.</p>
+          <p>처음 한 번만 <span class="nw">‘내 차 찾기’</span>를 누르거나 앱을 연 채로 출발하면, 그다음부터는 차에 타기만 하면 됩니다.</p>
           <small>차량은 2대까지 등록할 수 있고, 차량별로 기록을 나누어 볼&nbsp;수&nbsp;있습니다.</small>
         </div>
       </article>
@@ -558,7 +597,7 @@ main p,main small,main li{text-wrap:pretty}
         <div class="vis"><div class="device"><img src="home/screen-2.webp?v=1019" alt="즐겨찾기 화면: 회사·우리집·헬스장과 차로 보내기 버튼" width="640" height="1390" loading="lazy"></div></div>
         <div class="txt">
           <h3>차량 내비게이션으로<br>목적지 전송</h3>
-          <p>즐겨찾기나 검색 결과에서 ‘차로 보내기’를 눌러 두세요. 차에 타서 D를 넣을 때 차량 내비게이션으로 보내 드립니다.</p>
+          <p>즐겨찾기나 검색 결과에서 <span class="nw">‘차로 보내기’</span>를 눌러 두세요. 차에 타서 D를 넣을 때 차량 내비게이션으로 보내 드립니다.</p>
           <small>테슬라를 등록한 경우에 사용할&nbsp;수&nbsp;있습니다. iOS에서는 Siri에게 “로드센트리로 회사 안내해줘”라고 말해도 됩니다.</small>
         </div>
       </article>
@@ -632,15 +671,15 @@ main p,main small,main li{text-wrap:pretty}
         <div class="body">
           <span class="no">1</span>
           <h3>설치 후 약관 동의</h3>
-          <p>App Store<span class="android-only">나 Google Play</span>에서 ‘로드센트리’를 설치합니다. 첫 화면에서 약관 두 칸을 체크하고 ‘동의하고 계속’을 누릅니다.</p>
+          <p>App Store<span class="android-only">나 Google Play</span>에서 <span class="nw">‘로드센트리’</span>를 설치합니다. 첫 화면에서 약관 두 칸을 체크하고 <span class="nw">‘동의하고 계속’</span>을 누릅니다.</p>
         </div>
         <div class="pic"><img src="guide-assets/start-terms-109.webp" alt="약관 동의 화면" width="680" height="269" loading="lazy"></div>
       </article>
       <article class="step rv d1">
         <div class="body">
           <span class="no">2</span>
-          <h3>위치는 ‘항상 허용’으로</h3>
-          <p>화면을 꺼 두어도 안내를 받으려면 꼭 필요합니다. ‘감시 종료’ 버튼이 보이면 정상적으로 켜진 상태입니다.</p>
+          <h3>위치는 <span class="nw">‘항상 허용’</span>으로</h3>
+          <p>화면을 꺼 두어도 안내를 받으려면 꼭 필요합니다. <span class="nw">‘감시 종료’</span> 버튼이 보이면 정상적으로 켜진 상태입니다.</p>
         </div>
         <div class="pic"><img src="home/step-always.webp" alt="위치 권한을 항상 허용으로 바꾸는 창" width="584" height="713" loading="lazy"></div>
       </article>
@@ -648,7 +687,7 @@ main p,main small,main li{text-wrap:pretty}
         <div class="body">
           <span class="no">3</span>
           <h3>테슬라라면 차량 등록<span class="opt">선택</span></h3>
-          <p>등록 후 처음 한 번만 차에 탄 채로 ‘내 차 찾기’를 누르거나 앱을 연 채로 출발해 주세요. 그다음부터는 차에 타서 D를 넣기만 하면 시작됩니다.</p>
+          <p>등록 후 처음 한 번만 차에 탄 채로 <span class="nw">‘내 차 찾기’</span>를 누르거나 앱을 연 채로 출발해 주세요. 그다음부터는 차에 타서 D를 넣기만 하면 시작됩니다.</p>
         </div>
         <div class="pic"><img src="guide-assets/auto-card-ready-109.webp" alt="자동 시작 상태 카드" width="680" height="428" loading="lazy"></div>
       </article>
@@ -690,7 +729,7 @@ main p,main small,main li{text-wrap:pretty}
       </details>
       <details>
         <summary>차에 타면 저절로 켜지게 하려면 어떻게 하나요?<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary>
-        <div class="ans"><p>테슬라를 등록하면 차에 타서 D를 넣는 순간 자동으로 시작됩니다. 별도로 만들거나 설정할 것은 없습니다. 처음 한 번만 차에 탄 채로 ‘내 차 찾기’를 누르거나, 앱을 연 채로 출발해 주세요.</p><p>차량을 등록하지 않았다면 앱을 열면 바로 시작됩니다. ‘감시 시작’ 버튼을 직접 눌러도 됩니다.</p></div>
+        <div class="ans"><p>테슬라를 등록하면 차에 타서 D를 넣는 순간 자동으로 시작됩니다. 별도로 만들거나 설정할 것은 없습니다. 처음 한 번만 차에 탄 채로 <span class="nw">‘내 차 찾기’</span>를 누르거나, 앱을 연 채로 출발해 주세요.</p><p>차량을 등록하지 않았다면 앱을 열면 바로 시작됩니다. <span class="nw">‘감시 시작’</span> 버튼을 직접 눌러도 됩니다.</p></div>
       </details>
       <details>
         <summary>자동으로 시작됐는데 앱 화면이 열리지 않습니다<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary>
@@ -714,7 +753,7 @@ main p,main small,main li{text-wrap:pretty}
       </details>
       <details>
         <summary>문의는 어떻게 하나요?<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></span></summary>
-        <div class="ans"><p>앱 설정의 <b>도움말</b>에서 ‘진단 기록 보내기’를 누르고, 받은 접수번호와 상황(언제, 대략 어디쯤, 무엇이 이상했는지)을 <a href="mailto:help@roadsentryapp.com">help@roadsentryapp.com</a>으로 보내 주세요.</p><p>진단 기록은 정확한 위치(좌표·진행 방향)와 목적지 이름을 지운 뒤 전송됩니다.</p></div>
+        <div class="ans"><p>앱 설정의 <b>도움말</b>에서 <span class="nw">‘진단 기록 보내기’</span>를 누르고, 받은 접수번호와 상황(언제, 대략 어디쯤, 무엇이 이상했는지)을 <a href="mailto:help@roadsentryapp.com">help@roadsentryapp.com</a>으로 보내 주세요.</p><p>진단 기록은 정확한 위치(좌표·진행 방향)와 목적지 이름을 지운 뒤 전송됩니다.</p></div>
       </details>
     </div>
   </div>
@@ -889,21 +928,25 @@ main p,main small,main li{text-wrap:pretty}
 </script>
 <script>
 (function(){
-  // 탭 줄이 넘치면 오른쪽 끝을 흐리게, 지금 페이지 탭은 보이게
-  document.querySelectorAll('.mtabs').forEach(function(t){
-    function u(){t.classList.toggle('more',t.scrollWidth>t.clientWidth+2&&t.scrollLeft+t.clientWidth<t.scrollWidth-4)}
-    var cur=t.querySelector('[aria-current="page"]');if(cur&&cur.offsetLeft+cur.offsetWidth>t.clientWidth)t.scrollLeft=cur.offsetLeft-24;
-    u();t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
-  });
+  // 휴대폰 메뉴 탭: 선택 표시를 지금 탭 아래로 미끄러지듯 옮김
+  var tabs=[].slice.call(document.querySelectorAll('.mtabs'));
+  function place(t){var a=t.querySelector('a.on')||t.querySelector('a[aria-current="page"]'),i=t.querySelector('.ind');if(!i)return;
+    if(!a||!t.offsetParent){i.style.opacity=0;return}
+    i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+(a.offsetLeft-t.scrollLeft*0)+'px)';i.style.opacity=1;
+    if(a.offsetLeft<t.scrollLeft||a.offsetLeft+a.offsetWidth>t.scrollLeft+t.clientWidth)t.scrollTo({left:a.offsetLeft-12,behavior:'smooth'})}
+  window.__mtabsPlace=function(){tabs.forEach(place)};
+  tabs.forEach(function(t){var i=document.createElement('span');i.className='ind';i.setAttribute('aria-hidden','true');t.insertBefore(i,t.firstChild)});
+  addEventListener('resize',__mtabsPlace);__mtabsPlace();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(__mtabsPlace);
 })();
 </script>
 <script>
 (function(){
-  // 홈: 보고 있는 구간의 탭에 밑줄
+  // 홈: 보고 있는 구간의 탭 표시
   var map=[['intro','#intro'],['how','#how'],['faq','#faq']],links={};
   document.querySelectorAll('.mtabs a').forEach(function(a){links[a.getAttribute('href')]=a});
-  function u(){var cur=null;map.forEach(function(m){var el=document.getElementById(m[0]);if(el&&el.getBoundingClientRect().top<=130)cur=m[1]});
-    Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===cur)})}
+  var last;function u(){var cur=null;map.forEach(function(m){var el=document.getElementById(m[0]);if(el&&el.getBoundingClientRect().top<=140)cur=m[1]});
+    if(cur===last)return;last=cur;Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===cur)});if(window.__mtabsPlace)__mtabsPlace()}
   addEventListener('scroll',u,{passive:true});u();
 })();
 </script>
