@@ -333,6 +333,76 @@ figcaption{color:var(--muted)}
   .mtabs .ind{position:absolute;z-index:0;left:0;top:3px;height:34px;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.11));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 16px -6px rgba(0,0,0,.6);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
 }
 @media (prefers-reduced-motion:reduce){.mtabs .ind{transition:none}}
+
+/* ===== 12-16 설명서 가독성 (글은 그대로) ===== */
+:root{--g-body:#d2d2d8;--g-sub:#a7a7af;--g-faint:#86868e}
+/* 머리: 빨간 점·그라데이션 글자 빼고 단색 */
+.g-kicker{color:var(--g-sub)!important;font-weight:600;letter-spacing:.04em}
+.g-kicker::before,.g-kicker::after{display:none!important}
+.g-hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important}
+/* 본문 글: 조금 부드러운 흰색, 굵은 글은 또렷한 흰색 → 핵심 낱말이 먼저 눈에 들어옴 */
+main p,main li{color:var(--g-body);line-height:1.78}
+main b,main strong{color:#fff}
+main p{margin:0 0 14px}
+.sub{color:var(--g-sub)!important;font-size:17px;line-height:1.7;margin:0 0 24px!important}
+/* 장 구분: 위에 가는 선과 넉넉한 간격 */
+main>section{padding-top:72px}
+main>section+section{border-top:1px solid var(--line);margin-top:40px}
+main>section#read-first,main>section#read-first+section{border-top:0;margin-top:0}
+h2{margin-bottom:10px!important}
+h3{font-size:20px;line-height:1.4;margin:40px 0 12px;color:#fff}
+/* 단계 */
+.steps>li{padding-bottom:30px}
+.steps>li>h4{font-size:19px;line-height:1.45;color:#fff;margin:4px 0 8px}
+.steps>li>p{color:var(--g-body)}
+/* 목록 */
+main ul.plain{display:grid;gap:8px}
+main ul:not(.plain):not(.steps):not(.legend) li+li{margin-top:6px}
+/* 버튼 이름 칩: 덜 무겁게 */
+.kbd{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;padding:0 6px;border-radius:6px;font-weight:600;color:#fff}
+/* 그림 설명: 작게, 판 정보는 한 단계 흐리게 */
+figcaption{font-size:14px;line-height:1.55;color:var(--g-sub)}
+figcaption small{font-size:12.5px;color:var(--g-faint);opacity:1}
+/* 판 표시(1.0.x): 작고 차분하게 */
+h3 .badge,h4 .badge,summary .badge{font-size:11.5px;vertical-align:2px;padding:2px 7px}
+/* 알림 상자 */
+.note{line-height:1.75;padding:16px 18px}
+.note>b:first-child{margin-bottom:4px}
+
+/* 접는 목록 */
+.fold{border-top:1px solid var(--line)}
+.fold:not(:has(+ .fold)){border-bottom:1px solid var(--line);margin-bottom:28px}
+:not(.fold)+.fold{margin-top:28px}
+.fold>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{flex:1;min-width:0;margin:0!important;font-size:18px;line-height:1.45;color:#e7e7ec;font-weight:700;transition:color .2s}
+.fold>summary:hover h3,.fold[open]>summary h3{color:#fff}
+.fold>summary:focus-visible{outline:2px solid rgba(255,255,255,.5);outline-offset:2px;border-radius:8px}
+.fold-ic{flex:none;position:relative;width:14px;height:14px;color:var(--g-sub)}
+.fold-ic::before,.fold-ic::after{content:"";position:absolute;left:0;top:6.25px;width:14px;height:1.5px;border-radius:1px;background:currentColor;transition:transform .25s}
+.fold-ic::after{transform:rotate(90deg)}
+.fold[open]>summary .fold-ic::after{transform:rotate(0)}
+.fold-body{padding:2px 2px 26px}
+.fold-body>*:first-child{margin-top:0}
+.fold-all{display:inline-flex;align-items:center;gap:6px;margin:-8px 0 4px;padding:0;border:0;background:none;color:var(--g-sub);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:4px}
+.fold-all:hover{color:#fff}
+.fold-hint{font-size:14px;color:var(--g-faint);margin:-12px 0 6px!important}
+
+@media (max-width:620px){
+  body{font-size:16.5px}
+  main p,main li{line-height:1.75}
+  .sub{font-size:16px}
+  main>section{padding-top:56px}
+  main>section+section{margin-top:28px}
+  h3{font-size:19px;margin-top:34px}
+  .steps>li>h4{font-size:18px}
+  .fold>summary{padding:17px 0}
+  .fold>summary h3{font-size:17px}
+  figcaption small{font-size:13px}
+  .fold-bar{margin-top:20px}
+}
+.fold-bar{display:flex;justify-content:flex-end;margin:24px 0 -14px}
+.fold-bar+.fold{margin-top:20px}
 </style>
 </head>
 <body id="top">
@@ -497,17 +567,20 @@ figcaption{color:var(--muted)}
     <li>“자동 시작을 아직 준비하지 못했어요. 앱을 연 채로 한 번 출발해 주시면 다시 확인해요.”</li>
   </ul>
 
-  <h3>잠금화면 카드 <span class="badge opt">iOS</span></h3>
+  <div class="fold-bar"><button type="button" class="fold-all">모두 펼치기</button></div>
+  <details class="fold"><summary><h3>잠금화면 카드 <span class="badge opt">iOS</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>폰이 잠긴 채 감시가 시작돼도 잠금화면에 안내 카드가 바로 떠요. 처음 한 번은 카드 아래 <span class="kbd">허용</span>을 눌러야 할 수 있어요.</p>
   <ul class="plain">
     <li>카드가 바로 뜨지 못하면 ‘감시를 시작했어요’ 알림이 떠요. 눌러서 앱을 열면 잠금화면에 안내 카드가 떠요.</li>
     <li>카드를 원하지 않으면 (iOS) 설정 앱 → RoadSentry → 실시간 현황을 꺼 주세요.</li>
   </ul>
+  </div></details>
 
-  <h3>내리면 저절로 정리해요</h3>
+  <details class="fold"><summary><h3>내리면 저절로 정리해요</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>P를 넣으면 감시가 바로 끝나요. 차에서 내린 뒤의 정리도 앱이 스스로 해요. 그래서 ‘감시 정지’ 단축어는 필요 없어요.</p>
+  </div></details>
 
-  <h3>저절로 시작을 끄고 싶을 때</h3>
+  <details class="fold"><summary><h3>저절로 시작을 끄고 싶을 때</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 차량 연결 · 전비에서 <b>‘차에 타면 자동 연결’</b>이나 <b>‘기어로 시작·종료’</b> 중 하나를 끄거나, 위치 접근을 ‘항상’이 아닌 것으로 바꾸면 저절로 시작이 멈춰요. 다시 켜면 처음처럼 한 번 준비(‘내 차 찾기’ 또는 앱을 연 채로 출발)한 뒤부터 다시 저절로 시작돼요.</p>
   <ul class="plain">
     <li>‘차에 타면 자동 연결’을 끄면 D를 넣을 때 바로 시작하기와 <a href="#send">차로 보내기</a> 예약도 함께 꺼져요.</li>
@@ -519,8 +592,9 @@ figcaption{color:var(--muted)}
     이제 단축어 없이도 차에 타면 자동으로 시작돼요. <b>카드가 ‘준비됨’이 되면, 스피커로 듣는 분만 그 단축어를 남기고 단축어 앱 ‘자동화’ 탭의 ‘감시 시작’·‘감시 정지’ 단축어는 지워도 돼요.</b> 그 전에 카드에 ‘지금은 단축어로 시작되고 있어요’가 보이면, 차에 탄 채로 ‘내 차 찾기’를 누르고 단축어는 그때까지 그대로 두세요. 남겨 둬도 두 번 시작되지는 않아요. 단축어를 쓰던 분은 준비가 끝나면 앱 홈에 ‘이제 단축어 없이도 차에 타면 자동으로 시작돼요.’가 한 번 보여요. 설정 → 알림 → 자동 시작 카드의 ‘단축어 정리 안내 ›’에서 다시 볼 수 있어요.
   </div>
   <p><b>차량을 등록하지 않았다면</b> 차량 등록을 하면 차에 타서 출발할 때 자동으로 시작돼요. (<a href="#tesla">4. 차량 등록</a>)</p>
+  </div></details>
 
-  <h3 id="speaker">안내를 휴대폰 스피커로 듣기 <span class="badge opt">iOS · 선택</span></h3>
+  <details class="fold"><summary><h3 id="speaker">안내를 휴대폰 스피커로 듣기 <span class="badge opt">iOS · 선택</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>안내는 차 스피커로 나와요. <b>휴대폰 스피커로 듣고 싶을 때만</b> 단축어 자동화를 하나 만들어요. 앱 안에서는 설정 → 알림 → 맨 아래 ‘차에 타면 자동 시작’ 카드의 <span class="kbd">스피커로 듣기(선택) ›</span>에 같은 설명이 있어요.</p>
     <figure class="shot" style="--mw:320px"><div class="frame"><img src="guide-assets/auto-speaker-109.webp" width="320" height="190" alt="안내를 휴대폰 스피커로 듣기 화면" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"></span></div><figcaption>설정 → 알림 → ‘스피커로 듣기(선택) ›’<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <p>이 자동화는 안내 소리를 휴대폰으로 옮기기만 해요. 감시를 시작하지는 않아요. 차 음악 연결이 조금 늦게 붙어 소리를 다시 가져가기 때문에 대기 시간을 두고 두 번 옮겨요.</p>
@@ -561,6 +635,7 @@ figcaption{color:var(--muted)}
     </li>
   </ol>
   <p>‘자동화’ 탭에서 만들어도 돼요. 단축어 앱 아래 <span class="kbd">자동화</span> 탭 → ‘새로운 자동화’ → ‘Bluetooth’ → ‘기기’에서 내 차 선택 → ‘연결될 때’ → ‘즉시 실행’ → ‘다음’ → ‘새로운 빈 자동화’ 순서예요.</p>
+  </div></details>
 </section>
 
 <section id="check">
@@ -646,7 +721,7 @@ figcaption{color:var(--muted)}
     정상이에요. 폰을 바꾸거나 앱을 지울 때는 앱에서 등록을 해제하고(1대일 때 옆 휴지통, 2대면 차 목록에서 ‘이 차 등록 해제’), 원하면 차 화면 ‘잠금’ 메뉴의 키 목록에서 그 키를 지워 주세요.
   </div>
 
-  <h3 id="two-cars">차 2대 등록하기 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3 id="two-cars">차 2대 등록하기 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>차를 <b>2대까지</b> 등록할 수 있어요. 설정 → 차량 연결 · 전비의 <b>‘차량 등록’</b> 아래 <b>차 목록</b>(앱 안내에서는 ‘내 차’라고 불러요)에서 관리해요. 앱이 어느 차에 탔는지 구분해서 주행·충전 기록에 남겨요.</p>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/cars-list-109.webp" width="340" height="164" alt="차 목록에 차 한 대와 차 추가 줄이 보이는 화면" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:6.36%;--y:23.47%;--w:87.27%;--h:33.33%"><b>1</b></span><span class="mk" style="--x:6.36%;--y:57.14%;--w:87.27%;--h:30.05%"><b>2</b></span></span></div><figcaption>① 차 목록 · ② 차 추가 (차가 1대일 때)<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <ol class="steps">
@@ -671,6 +746,7 @@ figcaption{color:var(--muted)}
     <li>엑셀·구글 시트에는 ‘차’ 칸이 생겨요. (<a href="#money">6. 충전·통행료·기록</a>)</li>
     <li>차는 2대까지예요. 다른 차를 등록하려면 먼저 한 대를 지워 주세요.</li>
   </ul>
+  </div></details>
 
   <h3>차량 등록으로 더 편해지는 것</h3>
   <div class="card">
@@ -723,7 +799,8 @@ figcaption{color:var(--muted)}
 
   <div class="tipbox" id="siri-tip">
     <p class="tip-kicker">Siri 단축어 꿀팁</p>
-    <h3>내가 정한 한마디로 부르기</h3>
+    <div class="fold-bar"><button type="button" class="fold-all">모두 펼치기</button></div>
+  <details class="fold"><summary><h3>내가 정한 한마디로 부르기</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
     <p>단축어를 하나 만들어 두면 앱 이름을 말하지 않아도 돼요.</p>
 
     <h4 class="h4">1. 자주 가는 곳을 한마디로</h4>
@@ -749,10 +826,11 @@ figcaption{color:var(--muted)}
       <li><b>단축어 이름으로는</b> ‘집’, ‘우리집’을 피해 주세요. Siri가 연락처의 집 주소로 알아들어요.</li>
       <li>다른 앱 이름이나 Siri 기본 명령과 겹치지 않는 말을 골라요. 한두 낱말로 짧게 지으면 잘 알아들어요. 예: ‘퇴근’, ‘테슬라 길안내’</li>
     </ul>
+  </div></details>
   </div>
 
 
-  <h3>잘 안 될 때</h3>
+  <details class="fold"><summary><h3>잘 안 될 때</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <ul class="plain">
     <li><b>즐겨찾기 이름이 ‘집’, ‘우리집’이거나 연락처에 있는 이름과 같으면</b> Siri가 연락처를 먼저 찾아요. 즐겨찾기 이름을 아파트 이름처럼 바꾸거나 <a href="#siri-tip">Siri 단축어 꿀팁</a>대로 단축어를 써 주세요.</li>
     <li><b>잠겨 있을 때 안 되면</b> (iOS) 설정 앱 → Siri에서 <b>‘잠겨 있는 동안 Siri 허용’</b>을 켜 주세요.</li>
@@ -761,6 +839,7 @@ figcaption{color:var(--muted)}
     <li>차를 먼저 등록해야 보낼 수 있어요. 등록 전이면 Siri가 “앱에서 차를 먼저 등록해 주세요”라고 답해요. 그 밖에 보낼 수 없는 까닭이 있으면 Siri도 앱과 같은 말로 알려 줘요(<a href="#send-blocked">보낼 수 없을 때</a>).</li>
   </ul>
   <p>앱 안에도 같은 설명이 있어요. RoadSentry → 설정 → 도움말 → <b>Siri로 목적지 보내기</b></p>
+  </div></details>
 
   <h3>[차로 보내기] 버튼 <span class="badge new">1.0.6</span></h3>
   <p>목적지 검색 결과, 즐겨찾기, 최근 목적지 줄 오른쪽의 <span class="kbd">차로 보내기</span>를 누르면 돼요. 예전처럼 공유 창에서 Tesla 앱을 고를 필요가 없어요. 즐겨찾기는 <b>주행</b> 탭의 ‘목적지 선택’에서 열어요. 장소를 더하려면 목록 <b>맨 위의 ‘장소 추가’</b>를 눌러 장소를 찾은 뒤 별표를 눌러요.</p>
@@ -774,7 +853,7 @@ figcaption{color:var(--muted)}
   </ul>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/send-reserved-109.webp" width="340" height="324" alt="D를 넣으면 차로 보낼게요 상태 줄과 예약 취소 버튼" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:13.18%;--y:4.76%;--w:53.64%;--h:5.64%"><b>1</b></span><span class="mk" style="--x:14.32%;--y:10.88%;--w:15.68%;--h:10.48%"><b>2</b></span></span></div><figcaption>① 보낼 곳 · ② 예약 취소<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
 
-  <h3 id="send-blocked">보낼 수 없을 때 <span class="badge new">1.0.7</span></h3>
+  <details class="fold"><summary><h3 id="send-blocked">보낼 수 없을 때 <span class="badge new">1.0.7</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>예약을 지킬 수 없는 상태면 예약하지 않고, 까닭을 한 줄로 알려 드려요. 대부분 그 아래 버튼으로 바로 고칠 수 있어요. Siri로 말했을 때도 같은 말로 답해요.</p>
   <ul class="plain">
     <li><b>차량을 등록하지 않았을 때</b>: ‘차량 등록 후 쓸 수 있어요’와 <span class="kbd">차량 등록</span></li>
@@ -789,10 +868,12 @@ figcaption{color:var(--muted)}
     예약은 돼요. 다만 예약 줄 아래에 “위치 권한이 ‘항상’이 아니면 화면이 꺼진 뒤에는 보내지 못할 수 있어요”가 보여요. <span class="kbd">설정 열기</span>를 눌러 위치를 <b>‘항상’</b>으로 바꾸면 이 줄이 사라져요. 위치 권한을 아직 정하지 않았다면 “‘감시 시작’을 눌러 위치 권한을 허용해야 화면이 꺼진 뒤에도 보낼 수 있어요”가 보여요.
   </div>
   <p>예약한 뒤에 스위치를 끄거나 위치 권한을 끄는 등 보낼 수 없게 되면 예약을 바로 취소하고 ‘예약을 취소했어요.’ 뒤에 까닭을 붙여 알려 드려요. 앱 목적지는 그대로 둬요.</p>
+  </div></details>
 
-  <h3>[예약 취소]</h3>
+  <details class="fold"><summary><h3>[예약 취소]</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>차에 타기 전에 보낸 예약은 상태 줄 아래 <span class="kbd">예약 취소</span>로 지울 수 있어요. 그 예약으로 정한 앱 목적지도 함께 지워지고 ‘차로 보내기 예약과 목적지를 지웠어요’가 보여요. 그사이 다른 목적지로 바꿨다면 예약만 지워요.</p>
   <p>예약 시간(12시간, 약관 버전 1.10 이상에 동의하지 않았다면 2시간)이 지나면 ‘예약 시간이 지나 취소했어요’가 보여요. 이때 앱 목적지는 그대로 둬요.</p>
+  </div></details>
 </section>
 <section id="money">
   <h2><span class="no">6</span>충전·통행료·기록</h2>
@@ -823,7 +904,8 @@ figcaption{color:var(--muted)}
     <li>위치서비스 이용약관 버전 1.9 이상에 동의해야 자동으로 나눠요. 동의하지 않아도 충전 기록에서 충전 장소를 직접 고를 수는 있어요.</li>
     <li><span class="badge new">1.0.9</span> 주차가 제대로 기록되지 않아 충전 기록이 끊기던 경우를 줄였어요. 지하 주차장에서도 자주 충전하는 곳을 더 잘 알아봐요. 따로 할 일은 없어요.</li>
   </ul>
-  <h3 id="charge-manual">충전 금액 직접 넣기 · 이름 붙이기 <span class="badge new">1.0.9</span></h3>
+  <div class="fold-bar"><button type="button" class="fold-all">모두 펼치기</button></div>
+  <details class="fold"><summary><h3 id="charge-manual">충전 금액 직접 넣기 · 이름 붙이기 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>영수증 금액이 앱 계산과 다르면 그 충전의 금액이나 1 kWh당 단가를 직접 넣을 수 있어요. 기록 → 달력 아래 <b>충전 요금</b> 카드를 누르면 충전 기록이 보여요.</p>
   <ol class="steps">
     <li>
@@ -850,6 +932,7 @@ figcaption{color:var(--muted)}
     <b>1.0.5에서 ‘회사 완속’을 쓰셨다면</b>
     회사 위치와 단가가 자주 충전하는 곳 첫 번째 줄로 그대로 옮겨져요. 단가만 넣고 위치를 정하지 않으셨다면 ‘예전 회사 완속 단가 …원을 쓰려면 회사 위치를 정해 주세요.’가 보여요. <span class="kbd">회사 위치 정하기</span>를 누르면 돼요.
   </div>
+  </div></details>
 
   <h3>예상 통행료 <span class="badge new">1.0.6</span></h3>
   <p>주행이 끝나면 주행 카드에 지나온 유료도로의 예상 통행료가 한 줄로 보여요.</p>
@@ -863,7 +946,7 @@ figcaption{color:var(--muted)}
     <li><span class="badge new">1.0.8</span> 폰이 잠긴 채 앱이 시작된 날도 예상 통행료가 보여요.</li>
   </ul>
 
-  <h3>통행료 감면 설정</h3>
+  <details class="fold"><summary><h3>통행료 감면 설정</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 차량 연결 · 전비 → <b>통행료</b>에서 내 상황에 맞게 골라요.</p>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/toll-settings-109.webp" width="340" height="533" alt="통행료 설정 화면" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:79.77%;--y:5.51%;--w:13.86%;--h:4.06%"><b>1</b></span><span class="mk" style="--x:79.77%;--y:21.7%;--w:13.86%;--h:4.06%"><b>2</b></span><span class="mk" style="--x:79.77%;--y:40.19%;--w:13.86%;--h:4.06%"><b>3</b></span><span class="mk" style="--x:83.93%;--y:56.28%;--w:10.61%;--h:4.3%"><b>4</b></span><span class="mk" style="--x:83.93%;--y:72.28%;--w:10.61%;--h:4.74%"><b>5</b></span></span></div><figcaption>① 통행료 표시 · ② 하이패스 사용 · ③ 전기차 감면 하이패스 단말기 사용 · ④ 감면 대상 · ⑤ 거주지·등록지<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <ol class="legend">
@@ -874,8 +957,9 @@ figcaption{color:var(--muted)}
     <li><span class="n">5</span><span><b>거주지·등록지</b>: 영종·용유·북도, 인천시민, 부산·광주·전남·대구 등록 전기차 중에서 골라요.</span></li>
   </ol>
   <p>감면 대상과 거주지는 이 기기에만 저장해요. 백업과 기록 내보내기에는 들어가지 않고 금액에만 반영돼요. 통행료는 예상 금액이라 실제 청구 금액과 다를 수 있어요.</p>
+  </div></details>
 
-  <h3>기록 탭: 달력 · 주간 · 월간 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3>기록 탭: 달력 · 주간 · 월간 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p><b>기록</b> 탭 위에서 <span class="kbd">달력</span> <span class="kbd">주간</span> <span class="kbd">월간</span>을 골라요. 주간·월간 요약을 새로 단장했어요.</p>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/records-top-109.webp" width="340" height="131" alt="기록 탭 위쪽의 차 이름 칩과 달력·주간·월간 단추" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:4.55%;--y:33.71%;--w:40.98%;--h:25.88%"><b>1</b></span><span class="mk" style="--x:4.09%;--y:70.18%;--w:91.82%;--h:20.59%"><b>2</b></span></span></div><figcaption>① 차 이름 칩 · ② 달력 · 주간 · 월간<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <ul class="plain">
@@ -885,19 +969,22 @@ figcaption{color:var(--muted)}
   </ul>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/records-weekly-109.webp" width="340" height="251" alt="기록 탭 주간 맨 위의 주간 운전 요일 타일" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"></span></div><figcaption>요일 7칸 둥근 타일 · 아래로 밀면 안전 운전 · 자주 다닌 길 · 이동 비용이 이어져요<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/records-monthly-109.webp" width="340" height="402" alt="기록 탭 월간 맨 위의 이달의 운전 카드" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"></span></div><figcaption>월간 · 이달의 운전<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
+  </div></details>
 
-  <h3 id="records-cars">기록 탭에서 차 고르기 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3 id="records-cars">기록 탭에서 차 고르기 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>차를 2대 등록했다면 기록 탭 위쪽에 <b>차 이름 칩</b>이 나와요. 하나를 고르면 그 차의 달력·주간·월간만 보여요. 차가 1대면 칩이 없어요.</p>
   <ul class="plain">
     <li>어느 차인지 확실하지 않은 기록은 <b>‘확인 필요’</b> 칩으로 따로 모여요. 누르면 “이 주행은 어느 차였나요?”라고 물어요. 고르면 그 차 기록에 더해지고, <span class="kbd">모두 한 차로 옮기기</span>로 한꺼번에 옮길 수도 있어요. 확인 필요 기록은 합계에 넣지 않아요.</li>
     <li>고른 차 이름이 큰 글씨로 보여서 어느 차의 기록인지 알 수 있어요.</li>
     <li>엑셀·구글 시트의 주행·충전 시트에는 ‘차’ 칸이 생겨요.</li>
   </ul>
+  </div></details>
 
-  <h3>차 누적 주행거리 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3>차 누적 주행거리 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>기록 탭 위쪽 <b>‘내 차 누적 주행거리’</b> 줄에 ‘13,688 km · 10월 26일 기준’처럼 차 계기판의 누적 주행거리와 그 값을 읽은 날이 보여요. 차에서 읽은 값이 아직 없으면 이 줄이 보이지 않아요. 차가 2대면 고른 차 기록의 값이에요.</p>
+  </div></details>
 
-  <h3 id="eco-basis">전비 표시 기준 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3 id="eco-basis">전비 표시 기준 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>전비 숫자 옆의 말이 그 숫자를 어떻게 구했는지 알려 줘요. 전비 줄을 누르면 근거를 볼 수 있어요.</p>
   <ul class="plain">
     <li><b>‘차량 기록 기준’</b>: 차에서 받은 기록이 거의 빠짐없이 있는 주행이에요.</li>
@@ -906,24 +993,28 @@ figcaption{color:var(--muted)}
     <li>주차(P) 중에 쓴 전력(캠핑·센트리)은 전비에 넣지 않고 ‘주차 중 소모’로 따로 보여요.</li>
   </ul>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/eco-basis-109.webp" width="340" height="262" alt="이번 주행 전비 화면의 차량 기록 기준과 평소와 비교" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:10.14%;--y:30.59%;--w:14.89%;--h:4.06%"><b>1</b></span><span class="mk" style="--x:10.14%;--y:73.94%;--w:15.05%;--h:5.09%"><b>2</b></span></span></div><figcaption>① 이번 주행 전비 · ② 평소와 비교<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
+  </div></details>
 
-  <h3>주간 요약 알림 <span class="badge new">1.0.6</span></h3>
+  <details class="fold"><summary><h3>주간 요약 알림 <span class="badge new">1.0.6</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>매주 월요일 아침에 ‘지난주 운전 요약이 나왔어요’ 알림이 와요. 누르면 기록 탭 주간 칸이 바로 열려요. 지난주에 주행이 없으면 보내지 않아요.</p>
   <p>설정 → 알림 → <b>‘주간 요약 알림’</b>에서 끌 수 있어요(기본 켬, 알림을 허용한 경우에만).</p>
+  </div></details>
 
-  <h3>엑셀·구글 시트의 새 칸 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3>엑셀·구글 시트의 새 칸 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <ul class="plain">
     <li>차를 2대 이상 등록했다면 주행 시트와 충전 시트에 <b>‘차’</b> 칸이 생겨요. 그때 차 이름이 들어가고, 어느 차인지 모르는 기록은 ‘확인 필요’로 들어가요.</li>
     <li>충전 시트에 <b>‘직접 입력 이름’</b> 칸이 생겨요. 직접 입력한 충전에 붙인 이름이 들어가요.</li>
     <li>두 칸 모두 ‘기록 번호’ 바로 앞에 들어가요. 예상 통행료 칸(1.0.6)도 같아요.</li>
     <li>주행 시트에 <b>‘누적 주행거리(km)’</b> 칸이 생겼어요. 주행이 끝날 때 차 계기판의 누적 거리가 들어가요. <span class="badge new">1.0.10</span></li>
   </ul>
-  <h3>엑셀·구글 시트에 예상 통행료 열 <span class="badge new">1.0.6</span></h3>
+  </div></details>
+  <details class="fold"><summary><h3>엑셀·구글 시트에 예상 통행료 열 <span class="badge new">1.0.6</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <ul class="plain">
     <li>주행 시트에 <b>‘예상 통행료(원)’</b> 열이 더해졌어요. ‘기록 번호’ 바로 앞이에요. 확인하지 못한 주행은 ‘확인 필요’처럼 글로 적혀요.</li>
     <li>충전 시트의 ‘종류’ 칸에서 ‘미확인’이 <b>‘종류 모름’</b>으로 바뀌었어요.</li>
     <li>구글 시트 맨 위에 ‘RoadSentry 주행 기록 · 마지막 저장 …’ 제목 줄이 생겼어요. 휴대폰으로 시트를 열어도 항목 이름 줄이 가려지지 않아요. 엑셀 파일은 그대로예요.</li>
   </ul>
+  </div></details>
 </section>
 
 
@@ -931,21 +1022,24 @@ figcaption{color:var(--muted)}
   <h2><span class="no">7</span>그 밖의 기능</h2>
   <p class="sub">최근(1.0.21)에 바뀐 것부터 적었어요. 따로 켜지 않아도 되는 건 업데이트만 하면 바로 써요.</p>
 
-  <h3 id="v1021-distance">목적지 남은 거리 · 도착 예상 배터리 <span class="badge new">1.0.21</span></h3>
+  <div class="fold-bar"><button type="button" class="fold-all">모두 펼치기</button></div>
+  <details class="fold"><summary><h3 id="v1021-distance">목적지 남은 거리 · 도착 예상 배터리 <span class="badge new">1.0.21</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>목적지를 정해 두면 주행 탭의 목적지 줄과 가로 계기판, 지도에서 <b>남은 거리</b>를 볼 수 있어요.</p>
   <ul class="plain">
     <li>차 내비게이션에 목적지가 있으면 차가 알려 주는 남은 거리를 보여 줘요. 차 내비게이션에 목적지가 없으면 내 위치에서 목적지까지 곧은 선으로 잰 거리예요.</li>
     <li>차 내비게이션에 목적지가 있을 때는 <b>도착 시 배터리</b>도 함께 보여요. 주행 탭에는 ‘남은 거리 18.2 km · 도착 시 배터리 31%’처럼 나와요. 15% 이하면 주황색, 5% 이하면 빨간색이에요.</li>
   </ul>
+  </div></details>
 
-  <h3 id="v1021-sound">새 알림음 3가지 · 휴대폰 음량 안내 <span class="badge new">1.0.21</span></h3>
+  <details class="fold"><summary><h3 id="v1021-sound">새 알림음 3가지 · 휴대폰 음량 안내 <span class="badge new">1.0.21</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <ul class="plain">
     <li>설정 → 소리에서 효과음 줄의 <b>선택</b>을 누르면 나오는 목록 맨 끝에 <b>우드 벨</b>, <b>말렛 랜딩</b>, <b>그래파이트</b>가 더해졌어요. 왼쪽 재생 단추로 미리 들어 보고 이름을 누르면 골라져요.</li>
     <li>새로 설치하면 접근음은 우드 벨, 통과음은 말렛 랜딩, 초과음은 그래파이트가 처음부터 골라져 있어요. 이미 쓰던 분은 고른 소리 그대로예요.</li>
     <li>휴대폰 음량이 아주 낮거나 꺼져 있으면 주행 화면에 <b>‘iPhone 음량이 너무 작아요’</b>(꺼져 있으면 ‘iPhone 음량이 꺼져 있어요’)가 떠요. 카드의 막대나 휴대폰 옆 버튼으로 올려 주세요. 설정의 ‘안내 음량’과는 따로예요.</li>
   </ul>
+  </div></details>
 
-  <h3 id="support">후원과 광고 <span class="badge new">1.0.20</span> <span class="badge opt">iOS</span></h3>
+  <details class="fold"><summary><h3 id="support">후원과 광고 <span class="badge new">1.0.20</span> <span class="badge opt">iOS</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>서비스를 안정적으로 운영하기 위해 앱 안에 작은 광고가 보일 수 있고, 설정 → <b>후원하기</b>에서 후원하시면 광고가 보이지 않아요. 후원은 서버 운영과 유지보수에 쓰여요.</p>
   <p><b>광고가 보이는 곳</b></p>
   <ul>
@@ -963,32 +1057,41 @@ figcaption{color:var(--muted)}
     <li>휴대폰을 바꾸었거나 앱을 다시 설치했다면 후원하기 화면의 <b>구매 복원</b>을 눌러 주세요. 같은 Apple 계정이면 광고 없는 상태가 다시 적용돼요.</li>
   </ul>
   <p><b>광고에 문제가 있을 때</b>: 광고 내용이 부적절하거나 표시에 문제가 있으면 설정 → 고객지원 → 도움말의 <b>광고 신고</b>로 알려 주세요. 광고 신고는 광고가 켜져 있을 때 보여요.</p>
+  </div></details>
 
-  <h3 id="theme">화면 테마 · 집중 <span class="badge new">1.0.14</span></h3>
+  <details class="fold"><summary><h3 id="theme">화면 테마 · 집중 <span class="badge new">1.0.14</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 알림 → ‘감시 동작’의 <b>화면 테마</b>에서 기본과 집중 중에 골라요. 집중은 차 그림 대신 속도를 가운데 크게, 속도 고리와 함께 보여 줘요. 세로 화면과 가로 계기판이 함께 바뀌어요.</p>
+  </div></details>
 
-  <h3 id="notices">공지사항 <span class="badge new">1.0.14</span></h3>
+  <details class="fold"><summary><h3 id="notices">공지사항 <span class="badge new">1.0.14</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 고객지원 → <b>공지사항</b>에서 업데이트 소식과 알림을 볼 수 있어요. 새 공지가 있으면 제목 옆에 점이 보여요.</p>
+  </div></details>
 
-  <h3>효과음 크기 <span class="badge new">1.0.14</span></h3>
+  <details class="fold"><summary><h3>효과음 크기 <span class="badge new">1.0.14</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>안내 음량을 크게 두어도 효과음이 찢어지지 않으면서 조금 더 크게 들려요.</p>
+  </div></details>
 
-  <h3>iPad에서 쓸 때 <span class="badge new">1.0.14</span></h3>
+  <details class="fold"><summary><h3>iPad에서 쓸 때 <span class="badge new">1.0.14</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>GPS가 없는 iPad(와이파이 모델)에서는 주행 안내를 할 수 없어요. 한 차에서 휴대폰과 iPad를 함께 켜 두면 같은 안내가 두 번 나와요. 감시는 한 기기에서만 켜 주세요.</p>
+  </div></details>
 
-  <h3 id="air">미세먼지 · 시간별 날씨 <span class="badge new">1.0.12</span></h3>
+  <details class="fold"><summary><h3 id="air">미세먼지 · 시간별 날씨 <span class="badge new">1.0.12</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>홈 날씨 옆에 가까운 측정소의 미세먼지·초미세먼지가 보여요(위치서비스 이용약관 1.12에 동의한 경우). 날씨를 누르면 시간별 기온과 강수확률, 미세먼지 측정소와 측정 시각을 볼 수 있어요. 자료는 한국환경공단 에어코리아의 실시간 자료(확정 전)예요.</p>
+  </div></details>
 
-  <h3>주차 사진 <span class="badge new">1.0.12</span></h3>
+  <details class="fold"><summary><h3>주차 사진 <span class="badge new">1.0.12</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>‘주차’ 탭에서 기둥 번호를 사진으로 찍어 둘 수 있어요. 시간이 지나도 지워지지 않고, 다음 주행을 시작하면 지워져요.</p>
+  </div></details>
 
-  <h3>홈 화면 위젯 ‘무결점 주행’ <span class="badge new">1.0.12</span> <span class="badge opt">iOS</span></h3>
+  <details class="fold"><summary><h3>홈 화면 위젯 ‘무결점 주행’ <span class="badge new">1.0.12</span> <span class="badge opt">iOS</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>홈 화면 위젯에서 연속 무결점 횟수와 이번 달 무결점 날을 볼 수 있어요.</p>
+  </div></details>
 
-  <h3>배터리 용량 130kWh까지 <span class="badge new">1.0.12</span></h3>
+  <details class="fold"><summary><h3>배터리 용량 130kWh까지 <span class="badge new">1.0.12</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 차량 연결 · 전비의 ‘배터리 용량(kWh)’은 130까지 넣을 수 있어요.</p>
+  </div></details>
 
-  <h3 id="terms-111">업데이트 뒤 처음 한 번: 약관 1.12 동의 <span class="badge new">1.0.12</span></h3>
+  <details class="fold"><summary><h3 id="terms-111">업데이트 뒤 처음 한 번: 약관 1.12 동의 <span class="badge new">1.0.12</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>1.0.11 이하에서 업데이트하면 앱을 열 때 <b>‘위치서비스 이용약관이 바뀌었어요’</b> 화면이 한 번 떠요. 바뀐 내용을 읽고 두 칸을 체크한 뒤 <span class="kbd">동의하고 계속</span>을 누르면 돼요.</p>
     <figure class="shot" style="--mw:300px"><div class="frame"><img src="guide-assets/terms-update-109.webp" width="300" height="538" alt="위치서비스 이용약관이 바뀌었어요 화면" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:5.45%;--y:70.76%;--w:89.09%;--h:11.65%"><b>1</b></span><span class="mk" style="--x:5.45%;--y:84.43%;--w:89.09%;--h:6.37%"><b>2</b></span></span></div><figcaption>① 두 칸 체크 · ② 동의하고 계속<small>RoadSentry 1.0.9(약관 1.11) 화면 · 지금은 1.12에서 바뀐 내용이 보여요</small></figcaption></figure>
   <ul class="plain">
@@ -998,8 +1101,9 @@ figcaption{color:var(--muted)}
     <li>나중에 동의하려면 설정 → 도움말 → <b>위치서비스 이용약관</b>에서 해요.</li>
     <li>1.0.7 이전 버전에서 바로 올라왔다면 중간에 바뀐 내용(차로 보내기 예약 12시간 · 자주 충전하는 곳 충전 요금 분류와 장소 찾기의 위치 이용)도 함께 보여요. 충전 장소 판단은 기기 안에서만 하고 그때 쓴 위치는 저장하거나 보내지 않아요. 장소를 찾을 때는 가까운 같은 이름 지점을 고르려고 현재 위치를 장소 검색(카카오·Apple)에 보낼 수 있어요.</li>
   </ul>
+  </div></details>
 
-  <h3>잠금화면 새 디자인 <span class="badge new">1.0.6</span></h3>
+  <details class="fold"><summary><h3>잠금화면 새 디자인 <span class="badge new">1.0.6</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>감시 중 잠금화면 카드의 바탕을 메인 화면과 같은 짙은 회색으로 바꿨어요. 속도 숫자와 제한속도 표지판, 아래 안내 글이 더 또렷하게 보여요. 과속할 때 붉게 알려 드리는 것은 그대로예요.</p>
       <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/lock-card-107.webp" width="340" height="125" alt="잠금화면 카드와 카메라까지 남은 거리 막대" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk bl" style="--x:5.34%;--y:54.28%;--w:89.32%;--h:5.92%"><b>1</b></span></span></div><figcaption>① 카메라까지 남은 거리 막대<small>RoadSentry 잠금화면 실제 화면</small></figcaption></figure>
   <ul class="plain">
@@ -1008,8 +1112,9 @@ figcaption{color:var(--muted)}
     <li>카메라가 600m 안으로 가까워지면 남은 거리가 막대로 보여요. 과속 중이면 빨간색이에요.</li>
     <li>‘업데이트 지연 · 앱에서 확인’이 보이면 앱을 한 번 열어 주세요.</li>
   </ul>
+  </div></details>
 
-  <h3>안내 음성에서 바뀐 것 <span class="badge new">1.0.6</span></h3>
+  <details class="fold"><summary><h3>안내 음성에서 바뀐 것 <span class="badge new">1.0.6</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <ul class="plain">
     <li><b>구간단속 안내</b>를 “구간단속, 제한속도 80입니다”, “제한속도 변경, 제한속도 60입니다”처럼 바꿨어요. 화면 글자는 그대로예요.</li>
     <li><b>안내 소리가 휴대폰 음량을 그대로 따라요.</b> 휴대폰 옆 음량 버튼(iOS는 제어 센터도)으로 음량을 올리면 안내도 커져요. 설정 → 소리 → <b>‘안내 음량’</b>은 그 안에서 RoadSentry 안내만 더 크게, 작게 맞춰요.</li>
@@ -1017,19 +1122,22 @@ figcaption{color:var(--muted)}
     <li>차 스피커 음량이 작거나 꺼져 있으면 주행 화면에 <b>‘차 스피커 음량이 작아요’</b>가 떠요. 운전대 스크롤 휠이나 휴대폰 옆 버튼으로 올려 주세요.</li>
   </ul>
       <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/sound-settings-109.webp" width="340" height="502" alt="설정 소리 화면 위쪽" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:80.68%;--y:34.57%;--w:13.86%;--h:4.31%"><b>1</b></span><span class="mk" style="--x:80.68%;--y:51.74%;--w:13.86%;--h:4.31%"><b>2</b></span><span class="mk" style="--x:80.68%;--y:68.97%;--w:13.86%;--h:4.31%"><b>3</b></span><span class="mk" style="--x:80.68%;--y:86.15%;--w:13.86%;--h:4.31%"><b>4</b></span></span></div><figcaption>① 차 블루투스로 들을 때 최대 음량 · ② 안내 시 음악 소리 줄이기 · ③ 통화 중에도 소리로 안내 · ④ 차 스피커로만 소리 안내<small>RoadSentry 1.0.9 실제 화면 · 그림 속 ④의 예전 이름은 ‘차 스피커에서만 소리로 안내’</small></figcaption></figure>
+  </div></details>
 
-  <h3>알림 목소리 미리 듣기 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3>알림 목소리 미리 듣기 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 소리 → <b>‘알림 목소리’</b>의 <span class="kbd">미리 듣기</span>와 <span class="kbd">선택</span> 단추를 다른 소리 설정과 같은 모양으로 바꿨어요. 아래 ‘반복 초과음 · 계속 빠를 때’, ‘통과음 · 지나갔을 때’ 줄과 같은 방식으로 써요.</p>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/sound-voice-109.webp" width="340" height="136" alt="소리 설정의 알림 목소리와 미리 듣기·선택 단추" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:14.55%;--y:10.23%;--w:19.48%;--h:16.08%"><b>1</b></span><span class="mk" style="--x:15.36%;--y:42.95%;--w:36.23%;--h:26.02%"><b>2</b></span></span></div><figcaption>① 알림 목소리 · ② 미리 듣기 · 선택<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
+  </div></details>
 
-  <h3>새 효과음 <span class="badge new">1.0.7</span></h3>
+  <details class="fold"><summary><h3>새 효과음 <span class="badge new">1.0.7</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 소리에서 효과음 줄의 <b>선택</b>을 누르면 소리 목록이 열려요. 초과음으로 쓰기 좋은 <b>벨 콜</b>, <b>우드 더블</b>, <b>브론즈 탭</b>을 목록 끝에 더했어요. 왼쪽 재생 단추로 미리 들어 보고 이름을 누르면 골라져요.</p>
     <figure class="shot" style="--mw:300px"><div class="frame"><img src="guide-assets/sound-picker-109.webp" width="300" height="507" alt="효과음 목록 아래쪽의 새 소리 세 개" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:5.45%;--y:75.4%;--w:89.09%;--h:22.18%"><b>1</b></span></span></div><figcaption>① 벨 콜 · 우드 더블 · 브론즈 탭<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <ul class="plain">
     <li>‘블립’은 목록에서 뺐어요. 블립을 쓰고 있었다면 업데이트 뒤 기본 소리로 바뀌어요.</li>
   </ul>
+  </div></details>
 
-  <h3>통화 중 안내 <span class="badge new">1.0.7</span></h3>
+  <details class="fold"><summary><h3>통화 중 안내 <span class="badge new">1.0.7</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>기본으로는 통화 중에 안내 소리를 내지 않아요. ‘Apple Watch로 알림’을 켜 두면 Apple Watch로 알려요.</p>
   <ul class="plain">
     <li><b>휴대폰 스피커로 통화할 때도</b> 통화로 알아채 안내 소리를 내지 않아요. 1.0.6까지는 스피커폰 통화 중에 안내가 휴대폰 스피커로 나올 수 있었어요. ‘Apple Watch로 알림’이 ‘통화 중에만’이면 이때도 워치로 알려요.</li>
@@ -1037,8 +1145,9 @@ figcaption{color:var(--muted)}
     <li>이 설정을 켰을 때 <b>휴대폰으로 통화하면</b>(수화기·스피커폰) 상대에게 방해되지 않게 소리 대신 <b>화면과 진동</b>으로 알려요.</li>
     <li>설정 → 소리 → <b>‘차 스피커로만 소리 안내’</b>(기본 끔): 함께 탄 사람도 로드센트리를 쓸 때 켜 두세요. 지금 차량 블루투스에 연결된 휴대폰만 소리로 안내하고, 다른 휴대폰은 화면으로만 알려요. 폰 두 대를 혼자 쓰실 때는 꺼 두세요. 켜 둔 채 소리가 휴대폰 스피커로 나가면 주행 화면에 <b>‘지금은 소리 없이 화면으로 알려요’</b> 안내가 한 번 떠요. <span class="badge new">1.0.21</span> 1.0.20까지는 이름이 ‘함께 탈 때 한 번만 안내’였어요.</li>
   </ul>
+  </div></details>
 
-  <h3>사용방법 소개 6장 <span class="badge new">1.0.9</span></h3>
+  <details class="fold"><summary><h3>사용방법 소개 6장 <span class="badge new">1.0.9</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 도움말 → <b>사용방법 소개</b>에서 앱 사용법을 6장으로 넘겨 볼 수 있어요. 장마다 그 설정으로 바로 가는 버튼이 있어요. 3장은 차량을 등록하면 단축어 만들기 안내 대신 ‘차에 타면 자동으로 시작돼요’로 바뀌어요.</p>
   <ol class="legend">
     <li><span class="n">1</span><span>감시: 감시 시작 한 번이면 돼요</span></li>
@@ -1048,8 +1157,9 @@ figcaption{color:var(--muted)}
     <li><span class="n">5</span><span>기록·요약: <span class="kbd">기록 보기</span></span></li>
     <li><span class="n">6</span><span>그 밖에: 필요할 때 쓰는 기능</span></li>
   </ol>
+  </div></details>
 
-  <h3>가로 계기판 <span class="badge opt">1.0.5</span></h3>
+  <details class="fold"><summary><h3>가로 계기판 <span class="badge opt">1.0.5</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>감시 중에 폰을 <b>가로로 돌리면</b> 속도, 제한속도, 카메라까지 남은 거리를 큰 화면으로 보여 드려요. <b>주행</b> 탭의 <span class="kbd">계기판 모드</span>를 눌러도 열려요.</p>
   <ul class="plain">
     <li>1.0.6부터 속도 숫자가 차 계기판을 더 빠르게 따라가요. 설정 → 알림 → <b>‘계기판 속도’</b>에서 자동 (권장), 차량, GPS 중에 고를 수 있어요.</li>
@@ -1058,22 +1168,26 @@ figcaption{color:var(--muted)}
     <li>닫기는 <b>✕</b>를 누르거나 폰을 다시 세로로 돌리면 돼요. P를 넣어 감시가 끝나도 닫혀요.</li>
     <li>설정 → 알림 → <b>‘가로로 돌리면 계기판 모드’</b>를 끄면 저절로 바뀌지 않아요. <b>‘계기판 배경 움직임’</b>을 끄면 배경이 멈춰 배터리를 아껴요.</li>
   </ul>
+  </div></details>
 
-  <h3>도착하면 목적지를 정리해요 <span class="badge new">1.0.6</span></h3>
+  <details class="fold"><summary><h3>도착하면 목적지를 정리해요 <span class="badge new">1.0.6</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>목적지 500m 안에서 주차(P)하면 앱 목적지를 바로 지워요. 3km 안이면 30분 넘게 머문 뒤 다시 출발할 때 지워요. 그보다 멀리 세웠다면(중간 충전 등) 그대로 둬요.</p>
+  </div></details>
 
-  <h3>시내 첫 안내 거리 <span class="badge opt">1.0.5</span></h3>
+  <details class="fold"><summary><h3>시내 첫 안내 거리 <span class="badge opt">1.0.5</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>설정 → 알림 → <b>시내 첫 안내 거리</b>에서 550m(기본) · 300m · 200m 중에 골라요.</p>
   <ul class="plain">
     <li>시속 80km보다 느린 일반도로에서는 <b>소리 안내를</b> 늘 고른 거리까지 늦춰요. 제한속도를 넘고 있으면 그때 함께 알려요. <span class="badge new">1.0.11</span></li>
     <li>고속도로에서는 시속 60km보다 느릴 때만 늦춰요. 화면 카드는 지금처럼 먼저 뜨고, 구간단속·보호구역에서는 바로 알려요.</li>
   </ul>
+  </div></details>
 
-  <h3>기록 내보내기 (엑셀) <span class="badge opt">1.0.5</span></h3>
+  <details class="fold"><summary><h3>기록 내보내기 (엑셀) <span class="badge opt">1.0.5</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p><b>기록</b> 탭 <b>왼쪽 위 공유 아이콘</b>을 누르거나, 설정 → <b>기록 내보내기</b>로 열어요.</p>
   <p><span class="kbd">엑셀로 내보내기</span>를 누르면 주행 시트와 충전 시트가 든 엑셀 파일을 만들어 공유 창을 띄워요. 파일 앱에 저장하거나 메일·메신저로 보낼 수 있어요. 좌표와 경로는 들어가지 않아요.</p>
+  </div></details>
 
-  <h3>구글 시트 자동 저장 <span class="badge opt">1.0.5 · 선택</span></h3>
+  <details class="fold"><summary><h3>구글 시트 자동 저장 <span class="badge opt">1.0.5 · 선택</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>같은 ‘기록 내보내기’ 화면에서 <span class="kbd">구글로 연결</span>을 누르고 구글 계정으로 로그인해 허용하면 켜져요.</p>
   <ul class="plain">
     <li>주행이 끝나거나 충전이 기록될 때마다 내 구글 드라이브의 <b>‘RoadSentry 주행 기록’</b> 시트에 저장해요. 알림이나 소리 없이 조용히 저장해요.</li>
@@ -1082,22 +1196,26 @@ figcaption{color:var(--muted)}
     <li>기록은 내 구글 드라이브로 바로 가요. RoadSentry 개발자 서버를 거치지 않아요.</li>
     <li><span class="kbd">시트 열기</span>로 바로 볼 수 있고, <span class="kbd">연결 끊기</span>를 누르면 자동 저장이 멈춰요. 드라이브에 있는 시트는 지우지 않아요.</li>
   </ul>
+  </div></details>
 
-  <h3>새 버전 알림 <span class="badge opt">1.0.5</span></h3>
+  <details class="fold"><summary><h3>새 버전 알림 <span class="badge opt">1.0.5</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>App Store에 새 버전이 나오면 앱을 열 때 한 번 알려 드려요. <span class="kbd">나중에</span>를 누르면 그 버전은 다시 묻지 않아요.</p>
+  </div></details>
 
-  <h3>월간 리포트 <span class="badge opt">1.0.4 · 1.0.9에서 새 모양</span></h3>
+  <details class="fold"><summary><h3>월간 리포트 <span class="badge opt">1.0.4 · 1.0.9에서 새 모양</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>매달 1일, 지난달 운전을 한 장으로 정리해 드려요. <b>기록</b> 탭 달력 위 ‘N월 운전 리포트가 나왔어요’ 배너를 누르거나 <span class="kbd">월간</span>을 누르면 열려요. 달이 끝나기 전에는 달력 아래 ‘N월 리포트’ 줄에서 지금까지의 기록을 볼 수 있어요.</p>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/report-top-109.webp" width="340" height="255" alt="월간 리포트 화면의 이달의 운전 요약" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"></span></div><figcaption>달린 거리·무결점 날·전비·이동 비용을 한눈에<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <p>매달 1일 아침 알림은 설정 → 알림 → ‘월간 리포트 알림’에서 끄고 켤 수 있어요(기본 켬, 알림을 허용한 경우에만).</p>
+  </div></details>
 
-  <h3>에코 코칭 <span class="badge opt">1.0.4</span></h3>
+  <details class="fold"><summary><h3>에코 코칭 <span class="badge opt">1.0.4</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>주행마다 평소보다 전기를 더 썼는지, 덜 썼는지 한 줄로 알려 드려요. 차량 등록을 하고 달린 주행에서 보여요.</p>
       <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/eco-card-109.webp" width="340" height="150" alt="주행 카드의 평소와 비교 한 줄" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:4.95%;--y:70.24%;--w:53.19%;--h:14.64%"><b>1</b></span></span></div><figcaption>① 평소와 비교한 한 줄<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <p>전비 줄을 누르면 왜 그랬는지 보여 드려요.</p>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/eco-sheet-109.webp" width="340" height="255" alt="이번 주행 전비 화면의 평소와 비교와 운전 부드러움" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:7.27%;--y:4.03%;--w:18.34%;--h:9.09%"><b>1</b></span><span class="mk" style="--x:7.27%;--y:62.73%;--w:21.3%;--h:9.09%"><b>2</b></span></span></div><figcaption>① 평소와 비교 · ② 운전 부드러움<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
+  </div></details>
 
-  <h3>설정 → 알림의 알림 항목</h3>
+  <details class="fold"><summary><h3>설정 → 알림의 알림 항목</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/alerts-rows-109.webp" width="340" height="318" alt="설정 알림의 새 항목" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:80.68%;--y:4.2%;--w:13.86%;--h:6.8%"><b>1</b></span><span class="mk" style="--x:75.61%;--y:25.17%;--w:20.23%;--h:11.65%"><b>2</b></span><span class="mk" style="--x:80.68%;--y:50.9%;--w:13.86%;--h:6.8%"><b>3</b></span><span class="mk" style="--x:80.68%;--y:78.08%;--w:13.86%;--h:6.8%"><b>4</b></span></span></div><figcaption>① 과속방지턱 알림 · ② Apple Watch로 알림 · ③ 월간 리포트 알림 · ④ 주간 요약 알림<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <ol class="legend">
     <li><span class="n">1</span><span><b>과속방지턱 알림</b>: 켜면 과속방지턱 약 150m 앞에서 알려 드려요. 기본은 꺼져 있어요.</span></li>
@@ -1105,23 +1223,27 @@ figcaption{color:var(--muted)}
     <li><span class="n">3</span><span><b>월간 리포트 알림</b>: 매달 1일 아침에 알려 드려요.</span></li>
     <li><span class="n">4</span><span><b>주간 요약 알림</b>: 매주 월요일 아침에 알려 드려요.</span></li>
   </ol>
+  </div></details>
 
-  <h3>Apple Watch 알림 <span class="badge opt">1.0.4</span></h3>
+  <details class="fold"><summary><h3>Apple Watch 알림 <span class="badge opt">1.0.4</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <ul class="plain">
     <li><b>통화 중에만</b>: 통화 중이라 소리를 낼 수 없을 때 워치로 알려 드려요.</li>
     <li><b>항상</b>: 카메라에 다가갈 때와 과속할 때마다 워치로도 알려 드려요.</li>
     <li>워치에 앱을 따로 설치하지 않아도 돼요.</li>
     <li>워치의 스마트 스택에서 <b>실시간 현황</b>이 켜져 있어야 해요. (iOS ‘Watch’ 앱 → 스마트 스택 → 실시간 현황)</li>
   </ul>
+  </div></details>
 
-  <h3>안내 시 음악 소리 줄이기 <span class="badge opt">1.0.4</span></h3>
+  <details class="fold"><summary><h3>안내 시 음악 소리 줄이기 <span class="badge opt">1.0.4</span></h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>RoadSentry → 설정 → 소리 → <b>안내 시 음악 소리 줄이기</b> (기본 켬)</p>
   <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/sound-duck-109.webp" width="340" height="73" alt="소리 설정의 안내 시 음악 소리 줄이기 스위치" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:80.68%;--y:10.53%;--w:13.86%;--h:29.47%"><b>1</b></span></span></div><figcaption><small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
   <p>안내가 나오는 동안 음악 소리를 잠깐 줄여요. 끄면 음악은 그대로 두고 안내만 함께 들려요.</p>
+  </div></details>
 
-  <h3>앱 안에서 이 설명서 보기</h3>
+  <details class="fold"><summary><h3>앱 안에서 이 설명서 보기</h3><span class="fold-ic" aria-hidden="true"></span></summary><div class="fold-body">
   <p>RoadSentry → 설정 → 도움말 → 맨 위 <b>사용 설명서 보기</b></p>
     <figure class="shot" style="--mw:340px"><div class="frame"><img src="guide-assets/help-menu-109.webp" width="340" height="317" alt="도움말 화면의 사용 설명서 보기" loading="lazy" decoding="async"><span class="marks" aria-hidden="true"><span class="mk" style="--x:15.45%;--y:24.22%;--w:22.34%;--h:4.39%"><b>1</b></span></span></div><figcaption>① 사용 설명서 보기<small>RoadSentry 1.0.9 실제 화면</small></figcaption></figure>
+  </div></details>
 </section>
 
 <section id="faq" class="faq">
@@ -1457,6 +1579,22 @@ else if(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigato
   tabs.forEach(function(t){var i=document.createElement('span');i.className='ind';i.setAttribute('aria-hidden','true');t.insertBefore(i,t.firstChild)});
   addEventListener('resize',__mtabsPlace);__mtabsPlace();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(__mtabsPlace);
+})();
+</script>
+<script>
+(function(){
+  // 접는 목록: 주소의 #바로가기·안쪽 링크로 오면 펼치고 그 자리로
+  function openTo(id){var t=id&&document.getElementById(id);if(!t)return;var d=t.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}
+    setTimeout(function(){t.scrollIntoView({block:'start',behavior:'instant'})},40)}
+  function fromHash(){if(location.hash.length>1)openTo(decodeURIComponent(location.hash.slice(1)))}
+  fromHash();addEventListener('hashchange',fromHash);
+  addEventListener('load',function(){if(location.hash.length>1)setTimeout(fromHash,60)});
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);var t=id&&document.getElementById(id);if(t&&t.closest('details:not([open])'))openTo(id)});
+  // 모두 펼치기 / 모두 접기
+  document.querySelectorAll('.fold-all').forEach(function(b){var sec=b.closest('section');
+    function sync(){var f=sec.querySelectorAll('.fold'),o=sec.querySelectorAll('.fold[open]');b.textContent=(o.length===f.length?'모두 접기':'모두 펼치기')}
+    b.addEventListener('click',function(){var f=[].slice.call(sec.querySelectorAll('.fold'));var openAll=f.some(function(d){return!d.open});f.forEach(function(d){d.open=openAll});sync()});
+    sec.addEventListener('toggle',sync,true);sync()});
 })();
 </script>
 </body>
