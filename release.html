@@ -102,6 +102,7 @@ footer a:hover{color:#fff}
 
 @media (max-width:640px){
   .nav nav .hide-m{display:none}
+  .nav nav a{white-space:nowrap}
   .rel>summary{flex-wrap:wrap;gap:4px 12px;padding:16px 0}
   .ver{width:auto}
   .rel time{width:auto}
@@ -112,6 +113,8 @@ footer a:hover{color:#fff}
   .mile{flex-direction:column;gap:4px}
   .mtag{width:auto}
 }
+@media (max-width:760px){:root{--gut:24px}}
+@media (max-width:380px){.nav nav a[aria-current]{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>

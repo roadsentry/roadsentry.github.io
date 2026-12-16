@@ -403,9 +403,15 @@ main p,main small,main li{text-wrap:pretty}
 .prnd .d{animation:gearD 6s infinite}
 @keyframes gearP{0%,40%{color:#fff}50%,100%{color:#232327}}
 @keyframes gearD{0%,45%{color:#232327;text-shadow:none}55%,95%{color:#fff;text-shadow:0 0 40px rgba(255,255,255,.18)}100%{color:#232327}}
-.prnd-cap{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);animation:capIn 6s infinite}
+.prnd-caps{display:grid;justify-items:center}
+.prnd-caps>*{grid-area:1/1}
+.prnd-cap{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);opacity:0}
+.prnd-cap.cp{animation:capP 6s infinite}
+.prnd-cap.cd{animation:capD 6s infinite}
+.prnd-cap.cp i{background:var(--muted)!important}
 .prnd-cap i{width:7px;height:7px;border-radius:50%;background:var(--red)}
-@keyframes capIn{0%,50%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
+@keyframes capP{0%{opacity:0}6%,34%{opacity:1}42%,100%{opacity:0}}
+@keyframes capD{0%,52%{opacity:0}60%,90%{opacity:1}97%,100%{opacity:0}}
 .mlist{margin-top:clamp(80px,9vw,130px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .mlist article{padding:30px 28px 0 0}
 .mlist article+article{padding-left:28px;border-left:1px solid var(--line)}
@@ -447,7 +453,14 @@ main p,main small,main li{text-wrap:pretty}
   .mlist article,.mlist article+article{padding:24px 0;border-left:0;border-top:1px solid var(--line);margin-top:0}
   .mlist article:first-child{border-top:0}
 }
-@media (prefers-reduced-motion:reduce){.prnd .p,.prnd .d,.prnd-cap{animation:none}.prnd .d{color:#fff}.prnd-cap{opacity:1}}
+@media (prefers-reduced-motion:reduce){.prnd .p,.prnd .d,.prnd-cap{animation:none!important}.prnd .p{color:#232327}.prnd .d{color:#fff}.prnd-cap.cd{opacity:1}}
+/* 12-16 휴대폰: 좌우 여백 24px, 소개 아래 두 버튼은 한 줄을 반씩 채워 좌우 대칭 */
+@media (max-width:760px){
+  :root{--gut:24px}
+  .faq-box{margin:0!important}
+  .split .store-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .split .store-row .btn{min-width:0;width:100%}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -520,7 +533,7 @@ main p,main small,main li{text-wrap:pretty}
     <h2 class="h2 rv d1">주행의 시작부터 기록까지</h2>
     <div class="rows">
       <article class="row rv">
-        <div class="vis"><div class="prnd-box" aria-hidden="true"><div class="prnd"><span class="p">P</span><span>R</span><span>N</span><span class="d">D</span></div><p class="prnd-cap"><i></i>“주행을 시작합니다”</p></div></div>
+        <div class="vis"><div class="prnd-box" aria-hidden="true"><div class="prnd"><span class="p">P</span><span>R</span><span>N</span><span class="d">D</span></div><div class="prnd-caps"><p class="prnd-cap cp"><i></i>“주행을 종료합니다”</p><p class="prnd-cap cd"><i></i>“주행을 시작합니다”</p></div></div></div>
         <div class="txt">
           <h3>기어 연동<br>자동 시작·종료</h3>
           <p>테슬라를 등록하면 기어를 D로 넣는 순간 안내가 시작되고, P로 넣으면 종료됩니다. 지하 주차장에서도 같습니다. 처음 한 번만 ‘내 차 찾기’를 누르거나 앱을 연 채로 출발하면, 그다음부터는 차에 타기만 하면 됩니다.</p>
