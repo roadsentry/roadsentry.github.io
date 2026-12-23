@@ -196,26 +196,32 @@ footer a:hover{color:#fff}
   #v1-0-24 .bt .bar{transform:none!important;transition:none!important}
   .js #v1-0-24 .rv,.js #v1-0-24 .body h3.hl::after{opacity:1!important;transform:none!important;transition:none!important}
 }
-/* 화면별 자세한 설명 (v7) */
-#v1-0-24 .bd-h{margin:26px 0 0;font-size:18px;line-height:27px;font-weight:700;color:#f5f5f7;letter-spacing:-.01em}
-#v1-0-24 .bd-note{margin-top:4px;font-size:13px;line-height:20px;color:var(--muted)}
-#v1-0-24 .bd{margin-top:18px}
-#v1-0-24 .bd-it{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 0;border-top:1px solid var(--line)}
-#v1-0-24 .bd-tx{min-width:0}
-#v1-0-24 .bd-tx h5{margin:0;font-size:17px;line-height:26px;font-weight:680;color:#f5f5f7;letter-spacing:-.01em}
-#v1-0-24 .bd-d{margin-top:6px;font-size:15px;line-height:1.7;color:var(--ink2)}
-#v1-0-24 .bd-tx ul{margin-top:10px}
-#v1-0-24 .bd-tx li{font-size:14px;line-height:1.65;color:var(--muted)}
-#v1-0-24 .bd-w{margin-top:14px;font-size:13.5px;line-height:21px;color:var(--ink2)}
-#v1-0-24 .bd-w b,#v1-0-24 .bd-w span{display:block}
-#v1-0-24 .body .bd-w span,#v1-0-24 .body .bd-hold{text-wrap:balance}
-#v1-0-24 .bd-w b{font-size:12.5px;line-height:19px;font-weight:650;color:var(--grn)}
-#v1-0-24 .bd-im{padding:2px 12px;border-radius:18px;overflow:hidden;background:#08090b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);position:relative;align-self:start;max-width:460px;width:100%}
-#v1-0-24 .bd-im::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
-#v1-0-24 .bd-im img{display:block;width:100%;height:auto}
-#v1-0-24 .bd-hold{padding-top:16px;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--muted)}
+/* 데이터가 찬 화면 한 줄 (v8) */
+#v1-0-24 .fr-top{margin-top:26px}
+#v1-0-24 .fr-h{font-size:18px;line-height:27px;font-weight:700;color:#f5f5f7;letter-spacing:-.01em}
+#v1-0-24 .fr-n{margin-top:4px;font-size:13px;line-height:20px;color:var(--muted)}
+#v1-0-24 .fr{--w:min(1320px,100vw - 80px);--in:min(1100px,100vw - 80px);position:relative;width:var(--w);margin:20px 0 0 calc(-156px - (var(--w) - var(--in))/2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#080a0b;outline-offset:4px}
+#v1-0-24 .fr-it{margin:0;min-width:0;padding:22px 20px 26px;border-left:1px solid var(--line)}
+#v1-0-24 .fr-it:first-child{border-left:0}
+#v1-0-24 .fr-it figcaption{min-height:94px}
+#v1-0-24 .fr-it b{display:block;font-size:16px;line-height:24px;font-weight:680;color:#f5f5f7;letter-spacing:-.01em}
+#v1-0-24 .fr-it span{display:block;margin-top:4px;font-size:13.5px;line-height:21px;color:var(--ink2);text-wrap:pretty}
+#v1-0-24 .fr-it a{display:block;cursor:zoom-in}
+#v1-0-24 .fr-it img{display:block;width:100%;height:auto;margin-top:16px}
+#v1-0-24 .fr-sw{display:none}
+@media (min-width:1200px){#v1-0-24 .fr-top{--w:min(1320px,100vw - 80px);--in:min(1100px,100vw - 80px);margin-top:34px;margin-left:calc(-156px - (var(--w) - var(--in))/2 + 20px)}}
+#v1-0-24 .bd-hold{margin-top:20px;font-size:14px;line-height:1.65;color:var(--muted)}
+#v1-0-24 .body .bd-hold{text-wrap:balance}
 #v1-0-24 .bd-hold+.bt-own{margin-top:14px;padding-top:0;border-top:0}
-@media (min-width:1040px){#v1-0-24 .bd{margin-right:-150px}#v1-0-24 .bd-it{grid-template-columns:minmax(0,1fr) 420px;gap:0 44px;align-items:center;padding:30px 0}#v1-0-24 .bd-im{align-self:center;max-width:none;padding:6px 16px}}
+@media (max-width:1199px){
+  #v1-0-24 .fr{width:auto;margin:18px calc(-1*var(--gut)) 0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none;padding:0 var(--gut);-webkit-overflow-scrolling:touch}
+  #v1-0-24 .fr::-webkit-scrollbar{display:none}
+  #v1-0-24 .fr-it{flex:none;width:min(80vw,340px);padding:20px 20px 24px 0;margin-right:20px;border-left:0;border-right:1px solid var(--line);scroll-snap-align:start}
+  #v1-0-24 .fr-it:last-child{margin-right:0;padding-right:0;border-right:0;width:min(calc(80vw - 20px),320px)}
+  #v1-0-24 .fr-it figcaption{min-height:92px}
+  #v1-0-24 .fr-sw{display:block;margin-top:10px;font-size:13px;line-height:20px;color:var(--muted)}
+}
+@media (min-width:641px) and (max-width:1199px){#v1-0-24 .fr{margin-left:-156px;margin-right:0;width:calc(100vw - max(var(--gut),(100vw - 1100px)/2));padding-left:0;scroll-padding-left:0}#v1-0-24 .fr-sw,#v1-0-24 .fr-top{margin-left:-156px}}
 </style>
 </head>
 <body>
@@ -258,20 +264,15 @@ footer a:hover{color:#fff}
 <div class="ticks"><span>5°C</span><span>기온 높음 →</span></div>
 <p class="bt-leg"><span><i style="background:rgba(255,255,255,.22)"></i>예전</span><span><i style="background:#f5f5f7"></i>최근</span></p></div>
 <p class="bt-fig">예시 그림입니다. 실제 차량의 기록이 아닙니다.</p></figure>
-<h4 class="bd-h rv">화면별로 자세히 보기</h4>
-<p class="bd-note rv">앱의 예시 화면입니다. 실제 수치는 차와 주행 기록에 따라 다릅니다.</p>
-<div class="bd">
-<section class="bd-it rv"><div class="bd-tx"><h5>첫 화면</h5><p class="bd-d">아래 메뉴에서 ‘배터리’를 누르면 열립니다. 지금까지 모인 기록으로 알 수 있는 결과를 가장&nbsp;먼저&nbsp;보여&nbsp;드립니다.</p><ul><li>‘배터리 건강 추이’를 누르면 아래의 자세한 항목을 차례로 볼&nbsp;수&nbsp;있습니다.</li><li>후원 전에는 ‘예시로 보기’로 화면 구성을 미리 볼&nbsp;수&nbsp;있습니다.</li></ul></div><div class="bd-im"><img src="app-shots/bt24-first.webp" width="1074" height="1352" alt="배터리 탭 첫 화면: 내 테슬라 배터리, 건강할까요?" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>같은 기온끼리 비교</h5><p class="bd-d">기온이 비슷한 날의 최근 충전 기록과 이전 충전 기록을 비교해, 같은 조건에서도 주행거리가 달라졌는지 알려&nbsp;드립니다.</p><ul><li>차이가 오차 범위 안이면 변화가 없는 것으로 봅니다.</li><li>변화가 있으면 줄었는지 늘었는지, 아직 확실하지 않으면 그럴 가능성이 있다고 구분해 표시합니다.</li></ul><p class="bd-w"><b>표시 시점</b><span>5°C 이상인 같은 기온대의 충전 기록이 8번씩 두 번 모였을 때</span></p></div><div class="bd-im"><img src="app-shots/bt24-same.webp" width="1074" height="254" alt="같은 기온끼리 비교: 10~15°C 날, 주행거리에 변화가 없어요, 차이가 오차 범위 안이에요" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>추운 날 주행거리 차이</h5><p class="bd-d">추운 날의 실제 주행거리가 덜 추운 날보다 몇&nbsp;%&#8288;나 짧은지 보여&nbsp;드립니다. 겨울에 주행거리가 줄었을 때 날씨의 영향이 어느 정도인지 가늠할&nbsp;수&nbsp;있습니다.</p><ul><li>예시 화면은 0~5°C인 날이 10~15°C인 날보다 약 11% 짧고, 오차를 고려하면 10~12%&nbsp;사이라는&nbsp;뜻입니다.</li></ul><p class="bd-w"><b>표시 시점</b><span>10°C 이상 차이 나는 두 기온대의 실제 주행거리가 모두 계산됐을 때</span></p></div><div class="bd-im"><img src="app-shots/bt24-cold.webp" width="1074" height="234" alt="덜 추운 날(10~15°C)보다 주행거리가 약 11% 짧아요, 오차 범위 10~12%" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>기온별 비교</h5><p class="bd-d">기온을 5°C 간격으로 나눠, 기온대마다 충전 횟수와 비교 결과, 완충 기준 실제 주행거리를 정리합니다.</p><ul><li>마지막 주행이 어느 기온대였는지 함께 표시합니다.</li><li>평균 기온이 5°C 아래면 비교를 쉽니다. 추위로 줄어든 거리를 배터리 변화로 잘못&nbsp;보지&nbsp;않기&nbsp;위해서입니다.</li></ul><p class="bd-w"><b>표시 시점</b><span>기온대마다 기록이 모이는 대로 차례로</span></p></div><div class="bd-im"><img src="app-shots/bt24-bands.webp" width="1074" height="614" alt="기온별 비교: 0~5°C 완충 기준 실제 약 330km, 10~15°C 약 370km, 변화 없음" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>실제 주행거리</h5><p class="bd-d">위의 추운 날 비교 결과를 누르면 열립니다. 차에 표시되는 거리가 아니라, 실제로 주행한 거리와 그동안 사용한 배터리로 계산합니다.</p><ul><li>완충 기준 실제 주행거리와 그 범위</li><li>배터리 1%로 주행한 거리</li><li>차에 표시된 100km마다 실제로 주행한 거리</li></ul><p class="bd-w"><b>표시 시점</b><span>기온대마다 12일 이상 주행하고, 사용한 배터리를 모두 더해 200%가 넘었을 때</span></p></div><div class="bd-im"><img src="app-shots/bt24-real.webp" width="1074" height="459" alt="실제 주행거리: 0~5°C 1%당 약 3.3km, 10~15°C 1%당 약 3.7km" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>최근 충전 기록</h5><p class="bd-d">최근 충전 다섯 번을 기준으로, 충전마다 마지막으로 주행한 날짜와 평균 바깥 기온을 보여&nbsp;드립니다.</p><ul><li>비교 결과가 어떤 날의 기록으로 계산됐는지 확인할&nbsp;수&nbsp;있습니다.</li></ul><p class="bd-w"><b>표시 시점</b><span>충전하고 주행한 기록이 모이는 대로</span></p></div><div class="bd-im"><img src="app-shots/bt24-charge.webp" width="1074" height="668" alt="최근 충전 기록 다섯 번의 날짜와 기온" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>배터리 관리</h5><p class="bd-d">99% 이상 충전하고 출발한 마지막 날이 며칠 전인지, 최근 30일 동안 몇 번이었는지 보여&nbsp;드립니다.</p><ul><li>‘추운 날 출발 기록’은 지금 기록을 모으고 있는 항목입니다.</li></ul><p class="bd-w"><b>표시 시점</b><span>99% 이상에서 출발한 기록이 생긴 날부터</span></p></div><div class="bd-im"><img src="app-shots/bt24-care.webp" width="1074" height="360" alt="배터리 관리: 마지막으로 99% 이상에서 출발한 날, 추운 날 출발 기록" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>세워 둔 동안</h5><p class="bd-d">12시간 넘게 주차한 기록으로 배터리가 하루에 몇 % 줄어드는지 오차 범위와 함께 보여&nbsp;드립니다.</p><ul><li>주차 중에 충전한 경우는 계산에서 뺍니다.</li></ul><p class="bd-w"><b>표시 시점</b><span>12시간 넘게 주차한 기록이 20번 모였을 때</span></p></div><div class="bd-im"><img src="app-shots/bt24-parked.webp" width="1074" height="252" alt="세워 둔 동안 하루 약 1.4% 줄었어요, 오차 범위 1.2~1.6%" loading="lazy"></div></section>
-<section class="bd-it rv"><div class="bd-tx"><h5>계산에서 뺀 기록</h5><p class="bd-d">배터리나 기온 정보가 없는 주행은 계산에서 빼고, 몇 번을 뺐는지 그대로 알려&nbsp;드립니다.</p><ul><li>없는 값을 임의로 채워 넣지 않습니다.</li></ul></div><div class="bd-im"><img src="app-shots/bt24-excluded.webp" width="1074" height="180" alt="계산에서 뺀 기록: 모든 기록을 계산에 넣었어요" loading="lazy"></div></section>
+<div class="fr-top rv"><h4 class="fr-h">곧 만나실 1.0.25 배터리 탭</h4><p class="fr-n">기록이 누적된 예시 화면입니다. 실제 수치는 차와 주행 기록에 따라&nbsp;다릅니다. 화면을 누르면 전체를 볼&nbsp;수&nbsp;있습니다.</p></div>
+<div class="fr rv" tabindex="0" role="group" aria-label="1.0.25 배터리 탭 화면 4장">
+<figure class="fr-it"><figcaption><b>첫 화면</b><span>실제 주행거리와 마지막 충전 이후 사용량을 바로 확인합니다.</span></figcaption><a href="app-shots/bt25-home-full.webp" target="_blank" rel="noopener" aria-label="첫 화면 크게 보기"><img src="app-shots/bt25-home.webp" width="1026" height="2664" alt="배터리 탭 첫 화면: 실제 주행거리 370km, 변동 범위 330~400km, 마지막 충전 이후 208km, 배터리 건강, 충전·사용 패턴, 월별 기록" loading="lazy"></a></figure>
+<figure class="fr-it"><figcaption><b>배터리 건강</b><span>예전과 지금을 비교하고, 달라진 이유가 전비인지 살펴봅니다.</span></figcaption><a href="app-shots/bt25-health-full.webp" target="_blank" rel="noopener" aria-label="배터리 건강 크게 보기"><img src="app-shots/bt25-health.webp" width="1026" height="2677" alt="배터리 건강: 실제 주행거리 411km에서 368km, 전비와 차량 표시 거리 비교, 월별 100% 충전 시 표시 거리, 비슷한 기온 비교, 최근 90일 범위" loading="lazy"></a></figure>
+<figure class="fr-it"><figcaption><b>실제 주행거리</b><span>기온별 주행거리와 남은 배터리로 갈&nbsp;수&nbsp;있는 거리를 보여&nbsp;드립니다.</span></figcaption><a href="app-shots/bt25-real-full.webp" target="_blank" rel="noopener" aria-label="실제 주행거리 크게 보기"><img src="app-shots/bt25-real.webp" width="1026" height="2666" alt="실제 주행거리: 0~5°C 350km부터 25~30°C 420km까지 기온별 거리, 남은 배터리로 주행 가능한 거리, 전비" loading="lazy"></a></figure>
+<figure class="fr-it"><figcaption><b>충전·사용 패턴</b><span>하루 사용량과 주차 중 소모, 최근&nbsp;충전 내역을 정리합니다.</span></figcaption><a href="app-shots/bt25-charge-full.webp" target="_blank" rel="noopener" aria-label="충전·사용 패턴 크게 보기"><img src="app-shots/bt25-charge.webp" width="1026" height="2766" alt="충전·사용 패턴: 보통 39%에서 충전해 98%로 출발, 하루 배터리 사용량, 낮과 밤 주차 중 소모, 최근 충전 다섯 번" loading="lazy"></a></figure>
 </div>
-<p class="bd-hold rv">차에 표시되는 100% 주행거리는 계산이 정확한지 더 확인한 뒤 보여&nbsp;드립니다. 그동안에도 기록은 계속 누적됩니다.</p>
+<p class="fr-sw" aria-hidden="true">옆으로 밀면 다음 화면이 나옵니다.</p>
+<p class="bd-hold rv">지금 1.0.24에서는 같은 기온끼리 비교한 결과와 기온별 실제 주행거리, 주차 중 줄어든 배터리, 최근 충전 기록을 볼&nbsp;수&nbsp;있습니다. 지금 누적되는 기록은 1.0.25에서도 그대로 이어집니다.</p>
 <p class="bt-own rv">오래 탈수록 기록이 누적되어 내 차의 배터리 이력이 됩니다.</p>
 <div class="bt-sup rv" style="--d:2"><p class="bt-sh"><span class="pill">후원자 전용 혜택</span>후원하시면 배터리 건강 추이를 모두 보실&nbsp;수&nbsp;있습니다.</p>
 <ul><li>한 번 결제로 계속 이용할&nbsp;수&nbsp;있으며, 정기&nbsp;결제가 아닙니다.</li><li>기록은 후원 전에도 누적됩니다. 후원하는 즉시 지난 기록까지 계산해 보여&nbsp;드립니다.</li><li>배터리 탭에는 광고가 없습니다. 기록은 휴대폰에 저장되며, 문의할 때 진단 기록을 보내시는 경우에만 계산&nbsp;요약이 함께&nbsp;전달됩니다.</li><li>앱을 다시 설치해도 &#x27;구매 복원&#x27;으로 혜택을 되살릴&nbsp;수&nbsp;있습니다.</li></ul>
